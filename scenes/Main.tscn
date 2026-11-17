@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://crd5u64lhkowb"]
+
+[ext_resource type="Script" uid="uid://dsyrwet06iv3v" path="res://scripts/core/set_up/dealing.gd" id="1_elqb8"]
+[ext_resource type="Script" uid="uid://gf1k6qyi04u8" path="res://scripts/core/set_up/deck.gd" id="3_rarhs"]
+[ext_resource type="Script" uid="uid://cglovox0vbix0" path="res://scripts/core/hands_action.gd" id="4_nxtc6"]
+[ext_resource type="Script" uid="uid://c1f74pav5xhak" path="res://scripts/core/bettings.gd" id="4_rarhs"]
+[ext_resource type="Script" uid="uid://bcovqf768e6or" path="res://scripts/core/PokerEngine.gd" id="5_jlsqs"]
+[ext_resource type="Script" uid="uid://dl4soxyif56hm" path="res://scripts/core/handsEvaluation.gd" id="6_jlsqs"]
+[ext_resource type="Script" uid="uid://0npk82uysih5" path="res://scripts/core/game_manager/game_action/PlayerState.gd" id="6_q8u5g"]
+[ext_resource type="Script" uid="uid://gx0hfvtdr7us" path="res://scripts/core/game_manager/game_action/GameState.gd" id="7_lhr70"]
+
+[node name="Main" type="Node" unique_id=525209485]
+
+[node name="Setup" type="Node" parent="." unique_id=414588266]
+
+[node name="Deck" type="Node" parent="Setup" unique_id=1095122121]
+script = ExtResource("3_rarhs")
+metadata/_custom_type_script = "uid://gf1k6qyi04u8"
+
+[node name="Dealing" type="Node" parent="Setup" unique_id=372825122]
+unique_name_in_owner = true
+script = ExtResource("1_elqb8")
+
+[node name="GameManager" type="Node" parent="." unique_id=1354528306]
+
+[node name="PlayerAction" type="Node" parent="GameManager" unique_id=936842743]
+
+[node name="Betting" type="Node" parent="GameManager/PlayerAction" unique_id=1133059273]
+script = ExtResource("4_rarhs")
+
+[node name="FoldCheck" type="Node" parent="GameManager/PlayerAction" unique_id=2048818086]
+script = ExtResource("4_nxtc6")
+
+[node name="GameAction" type="Node" parent="GameManager" unique_id=44036923]
+script = ExtResource("5_jlsqs")
+
+[node name="HandsEvaluation" type="Node" parent="GameManager/GameAction" unique_id=1172281255]
+script = ExtResource("6_jlsqs")
+
+[node name="PlayerStatus" type="Node" parent="GameManager/GameAction" unique_id=1228433985]
+script = ExtResource("6_q8u5g")
+
+[node name="GameStatus" type="Node" parent="GameManager/GameAction" unique_id=1614706450]
+script = ExtResource("7_lhr70")
+status = 2

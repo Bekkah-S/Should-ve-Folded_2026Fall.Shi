@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dxl54kmm63nvd"]
+
+[ext_resource type="Script" uid="uid://gf1k6qyi04u8" path="res://scripts/core/set_up/deck.gd" id="1_sy5k4"]
+
+[node name="Node" type="Node" unique_id=1771845435]
+script = ExtResource("1_sy5k4")

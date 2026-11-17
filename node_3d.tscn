@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://dcde7hdxckrm3"]
+
+[node name="Node3D" type="Node3D" unique_id=1553891405]
+visible = false
