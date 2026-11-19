@@ -1,45 +1,61 @@
 extends Node
 
+#Game Logic
 @onready var player_status: Node = $PlayerStatus
 @onready var Dealing = %Dealing
 @onready var game_status: Node = $GameStatus
 @onready var hands_evaluation: Node = $HandsEvaluation
-
 @onready var showdownC = player_status.showdownCards
 var players = 1
 
+#Control
+#@onready var betting: Button = $Buttons/Betting
+
+#graphic
+@onready var poker_table: Node2D = $"../../PokerTable"
+
+
+
 
 func _ready():
-	for t in range(players):
-		print(Dealing.dealing())
+	#first dealing
+	Dealing.dealing()
 	showdownC.append_array(Dealing.cardDraw)
 	
-		
-		
+	##pre-flop betting
+	#startBetting(betting.amount)
+	#print(game_status.plot)
 	
-	startBetting(100)
-	print(game_status.plot)
-	print(Dealing.community_card())
+	#flop
+	game_status.game_status_update()
+	Dealing.community_card()
 	showdownC.append_array(Dealing.cCard)
 	
-	startBetting(200)
-	print(game_status.plot)
-	print(Dealing.dealCard())
+	#second betting round
+	#startBetting(betting.amount)
+	#print(game_status.plot)
+	
+	#the turn
+	Dealing.dealCard("TC")
 	showdownC.append(Dealing.aCard)
 	
+	#third round of betting
 	startBetting(200)
 	print(game_status.plot)
-	Dealing.dealCard()
-	print(Dealing.aCard)
+	
+	#river cards
+	Dealing.dealCard("RC")
 	showdownC.append(Dealing.aCard)
 	
+	#final round of betting
 	startBetting(500)
 	
+	#SHOWDOWN
 	print("current chips " + str(player_status.currentChips))
 	print(game_status.plot)
 	
 	print("Eva:")
-	print(str(hands_evaluation.showdownForEva()))
+	hands_evaluation.showdownForEva()
 
 
 

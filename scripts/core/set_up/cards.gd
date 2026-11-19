@@ -2,8 +2,6 @@ class_name Card
 
 extends RefCounted
 
-
-
 enum Suit {
 	HEART,
 	SPADE,
@@ -11,13 +9,8 @@ enum Suit {
 	DIAMOND
 }
 
-
-
-
-
 var suit: Suit
 var rank : int
-
 
 func _init(p_suit: Suit, p_rank: int):
 	self.suit = p_suit

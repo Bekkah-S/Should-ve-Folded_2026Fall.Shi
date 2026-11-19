@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://dl4soxyif56hm" path="res://scripts/core/handsEvaluation.gd" id="6_jlsqs"]
 [ext_resource type="Script" uid="uid://0npk82uysih5" path="res://scripts/core/game_manager/game_action/PlayerState.gd" id="6_q8u5g"]
 [ext_resource type="Script" uid="uid://gx0hfvtdr7us" path="res://scripts/core/game_manager/game_action/GameState.gd" id="7_lhr70"]
+[ext_resource type="PackedScene" uid="uid://dsq8aq36ayxis" path="res://scenes/PokerTable.tscn" id="9_lhr70"]
+[ext_resource type="Script" uid="uid://ccciayoiqkaux" path="res://cards_graphics.gd" id="10_wp0k4"]
 
 [node name="Main" type="Node" unique_id=525209485]
 
@@ -43,3 +45,68 @@ script = ExtResource("6_q8u5g")
 [node name="GameStatus" type="Node" parent="GameManager/GameAction" unique_id=1614706450]
 script = ExtResource("7_lhr70")
 status = 2
+
+[node name="PokerTable" parent="." unique_id=896889319 instance=ExtResource("9_lhr70")]
+
+[node name="CardDisplay" type="TextureRect" parent="PokerTable" unique_id=1690821421]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_wp0k4")
+
+[node name="PlayerCard1" type="TextureRect" parent="PokerTable" unique_id=229760698]
+offset_left = 498.0
+offset_top = 518.0
+offset_right = 633.84125
+offset_bottom = 709.15497
+rotation = -0.24649161
+expand_mode = 1
+script = ExtResource("10_wp0k4")
+
+[node name="PlayerCard2" type="TextureRect" parent="PokerTable" unique_id=457996282]
+offset_left = 658.00006
+offset_top = 485.0
+offset_right = 792.1941
+offset_bottom = 674.80786
+rotation = 0.26881927
+expand_mode = 1
+script = ExtResource("10_wp0k4")
+
+[node name="CC1" type="TextureRect" parent="PokerTable" unique_id=1302154101]
+offset_left = 315.0
+offset_top = 276.0
+offset_right = 413.0
+offset_bottom = 431.0
+expand_mode = 1
+script = ExtResource("10_wp0k4")
+
+[node name="CC2" type="TextureRect" parent="PokerTable" unique_id=989703715]
+offset_left = 446.0
+offset_top = 275.0
+offset_right = 544.0
+offset_bottom = 431.0
+expand_mode = 1
+script = ExtResource("10_wp0k4")
+
+[node name="CC3" type="TextureRect" parent="PokerTable" unique_id=1402534655]
+offset_left = 577.0
+offset_top = 275.0
+offset_right = 674.0
+offset_bottom = 432.0
+expand_mode = 1
+script = ExtResource("10_wp0k4")
+
+[node name="TC" type="TextureRect" parent="PokerTable" unique_id=824788554]
+offset_left = 709.0
+offset_top = 275.0
+offset_right = 806.0
+offset_bottom = 432.0
+expand_mode = 1
+script = ExtResource("10_wp0k4")
+
+[node name="RC" type="TextureRect" parent="PokerTable" unique_id=1823634023]
+offset_left = 839.0
+offset_top = 276.0
+offset_right = 937.0
+offset_bottom = 432.0
+expand_mode = 1
+script = ExtResource("10_wp0k4")
