@@ -1,21 +1,51 @@
 [gd_scene format=3 uid="uid://crd5u64lhkowb"]
 
+[ext_resource type="PackedScene" uid="uid://cnhau4qf48y3m" path="res://scenes/UI.tscn" id="1_bjd11"]
 [ext_resource type="Script" uid="uid://dsyrwet06iv3v" path="res://scripts/core/set_up/dealing.gd" id="1_elqb8"]
 [ext_resource type="Script" uid="uid://gf1k6qyi04u8" path="res://scripts/core/set_up/deck.gd" id="3_rarhs"]
-[ext_resource type="Script" uid="uid://cglovox0vbix0" path="res://scripts/core/hands_action.gd" id="4_nxtc6"]
-[ext_resource type="Script" uid="uid://c1f74pav5xhak" path="res://scripts/core/bettings.gd" id="4_rarhs"]
-[ext_resource type="Script" uid="uid://bcovqf768e6or" path="res://scripts/core/PokerEngine.gd" id="5_jlsqs"]
-[ext_resource type="Script" uid="uid://dl4soxyif56hm" path="res://scripts/core/handsEvaluation.gd" id="6_jlsqs"]
+[ext_resource type="Script" uid="uid://yirhklgoqch7" path="res://scripts/Bots/bot1.gd" id="3_wp0k4"]
+[ext_resource type="Script" uid="uid://bcovqf768e6or" path="res://scripts/core/game_manager/game_action/PokerEngine.gd" id="5_jlsqs"]
+[ext_resource type="Script" uid="uid://dl4soxyif56hm" path="res://scripts/core/game_manager/game_action/handsEvaluation.gd" id="6_jlsqs"]
 [ext_resource type="Script" uid="uid://0npk82uysih5" path="res://scripts/core/game_manager/game_action/PlayerState.gd" id="6_q8u5g"]
 [ext_resource type="Script" uid="uid://gx0hfvtdr7us" path="res://scripts/core/game_manager/game_action/GameState.gd" id="7_lhr70"]
 [ext_resource type="PackedScene" uid="uid://dsq8aq36ayxis" path="res://scenes/PokerTable.tscn" id="9_lhr70"]
-[ext_resource type="Script" uid="uid://ccciayoiqkaux" path="res://cards_graphics.gd" id="10_wp0k4"]
+[ext_resource type="Script" uid="uid://bl08rflubaerk" path="res://scripts/control/pot.gd" id="9_wp0k4"]
+[ext_resource type="Script" uid="uid://ccciayoiqkaux" path="res://scripts/core/set_up/cards_graphics.gd" id="10_wp0k4"]
+[ext_resource type="Script" uid="uid://b8va375cgunie" path="res://scenes/player_chips.gd" id="11_bjd11"]
+
+[sub_resource type="GDScript" id="GDScript_q8u5g"]
+script/source = "extends Node
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="GDScript" id="GDScript_lhr70"]
+script/source = "extends Node
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [node name="Main" type="Node" unique_id=525209485]
 
 [node name="Setup" type="Node" parent="." unique_id=414588266]
 
-[node name="Deck" type="Node" parent="Setup" unique_id=1095122121]
+[node name="Deck3" type="Node" parent="Setup" unique_id=1095122121]
 script = ExtResource("3_rarhs")
 metadata/_custom_type_script = "uid://gf1k6qyi04u8"
 
@@ -23,15 +53,18 @@ metadata/_custom_type_script = "uid://gf1k6qyi04u8"
 unique_name_in_owner = true
 script = ExtResource("1_elqb8")
 
+[node name="Deck" type="Node" parent="Setup" unique_id=1261347464]
+script = ExtResource("3_rarhs")
+
 [node name="GameManager" type="Node" parent="." unique_id=1354528306]
 
 [node name="PlayerAction" type="Node" parent="GameManager" unique_id=936842743]
 
 [node name="Betting" type="Node" parent="GameManager/PlayerAction" unique_id=1133059273]
-script = ExtResource("4_rarhs")
+script = SubResource("GDScript_q8u5g")
 
 [node name="FoldCheck" type="Node" parent="GameManager/PlayerAction" unique_id=2048818086]
-script = ExtResource("4_nxtc6")
+script = SubResource("GDScript_lhr70")
 
 [node name="GameAction" type="Node" parent="GameManager" unique_id=44036923]
 script = ExtResource("5_jlsqs")
@@ -46,6 +79,11 @@ script = ExtResource("6_q8u5g")
 script = ExtResource("7_lhr70")
 status = 2
 
+[node name="Bot1" type="Node" parent="GameManager/GameAction" unique_id=1364385542]
+script = ExtResource("3_wp0k4")
+
+[node name="Bot 2" type="Node" parent="GameManager/GameAction" unique_id=244074331]
+
 [node name="PokerTable" parent="." unique_id=896889319 instance=ExtResource("9_lhr70")]
 
 [node name="CardDisplay" type="TextureRect" parent="PokerTable" unique_id=1690821421]
@@ -54,19 +92,21 @@ offset_bottom = 40.0
 script = ExtResource("10_wp0k4")
 
 [node name="PlayerCard1" type="TextureRect" parent="PokerTable" unique_id=229760698]
-offset_left = 498.0
-offset_top = 518.0
-offset_right = 633.84125
-offset_bottom = 709.15497
-rotation = -0.24649161
+offset_left = 514.6683
+offset_top = 498.21857
+offset_right = 646.1167
+offset_bottom = 671.32983
+rotation = -0.23921672
+scale = Vector2(1.0394856, 1.1730844)
+pivot_offset = Vector2(53.85034, 87.11322)
 expand_mode = 1
 script = ExtResource("10_wp0k4")
 
 [node name="PlayerCard2" type="TextureRect" parent="PokerTable" unique_id=457996282]
-offset_left = 658.00006
-offset_top = 485.0
-offset_right = 792.1941
-offset_bottom = 674.80786
+offset_left = 647.1919
+offset_top = 467.51733
+offset_right = 789.164
+offset_bottom = 670.19244
 rotation = 0.26881927
 expand_mode = 1
 script = ExtResource("10_wp0k4")
@@ -110,3 +150,52 @@ offset_right = 937.0
 offset_bottom = 432.0
 expand_mode = 1
 script = ExtResource("10_wp0k4")
+
+[node name="potLable" type="Label" parent="PokerTable" unique_id=1549433023]
+offset_left = 89.0
+offset_top = 48.0
+offset_right = 171.0
+offset_bottom = 97.0
+script = ExtResource("9_wp0k4")
+
+[node name="BotCard1" type="TextureRect" parent="PokerTable" unique_id=2051968068]
+offset_left = 529.0
+offset_top = 32.0
+offset_right = 623.0
+offset_bottom = 175.0
+expand_mode = 1
+script = ExtResource("10_wp0k4")
+
+[node name="BotCard2" type="TextureRect" parent="PokerTable" unique_id=891338938]
+offset_left = 631.0
+offset_top = 30.0
+offset_right = 729.0
+offset_bottom = 176.0
+expand_mode = 1
+script = ExtResource("10_wp0k4")
+
+[node name="PlayerChips" type="Label" parent="PokerTable" unique_id=710959467]
+offset_left = 898.0
+offset_top = 649.0
+offset_right = 1009.0
+offset_bottom = 686.0
+script = ExtResource("11_bjd11")
+
+[node name="UI" parent="." unique_id=912152054 instance=ExtResource("1_bjd11")]
+offset_left = -2.0
+offset_top = -1.0
+offset_right = -2.0
+offset_bottom = -1.0
+
+[connection signal="bot_startAction" from="GameManager/GameAction" to="GameManager/GameAction/Bot1" method="_on_game_action_bot_start_action"]
+[connection signal="status_update" from="GameManager/GameAction" to="Setup/Deck3" method="_on_game_action_status_update"]
+[connection signal="status_update" from="GameManager/GameAction" to="GameManager/GameAction/GameStatus" method="_on_game_action_status_update"]
+[connection signal="player_chips" from="GameManager/GameAction/PlayerStatus" to="PokerTable/PlayerChips" method="_on_player_status_player_chips"]
+[connection signal="bot_acted" from="GameManager/GameAction/Bot1" to="UI" method="_on_bot_1_bot_acted"]
+[connection signal="bot_acted" from="UI" to="GameManager/GameAction" method="_on_ui_bot_acted"]
+[connection signal="everyone_acted" from="UI" to="GameManager/GameAction" method="_on_ui_everyone_acted"]
+[connection signal="player_acted" from="UI" to="GameManager/GameAction" method="_on_ui_player_acted"]
+[connection signal="player_bet" from="UI" to="GameManager/GameAction/PlayerStatus" method="_on_ui_player_bet"]
+[connection signal="player_bet" from="UI" to="GameManager/GameAction/GameStatus" method="_on_ui_player_bet"]
+[connection signal="pressed_deal" from="UI" to="GameManager/GameAction" method="_on_ui_pressed_deal"]
+[connection signal="pressed_deal" from="UI" to="UI" method="_on_pressed_deal"]

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bgm17ogs2q6lc"]
+
+[ext_resource type="Script" uid="uid://bplmtgn5alcy8" path="res://scripts/control/start.gd" id="1_qn1rc"]
+[ext_resource type="Texture2D" uid="uid://bc3nu1bqhioww" path="res://assets/IMG_0096.PNG" id="2_qn1rc"]
+
+[node name="Start" type="Control" unique_id=2030023843]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qn1rc")
+
+[node name="start" type="Button" parent="." unique_id=1524545386]
+layout_mode = 0
+offset_left = -237.0
+offset_top = -257.0
+offset_right = 1430.0
+offset_bottom = 973.0
+icon = ExtResource("2_qn1rc")
+expand_icon = true
+
+[connection signal="pressed" from="start" to="." method="_on_start_pressed"]

@@ -1,35 +1,48 @@
 [gd_scene format=3 uid="uid://cnhau4qf48y3m"]
 
-[ext_resource type="Script" uid="uid://c6vcrkmip6xoc" path="res://scripts/control/betting.gd" id="1_dj8aq"]
+[ext_resource type="Script" uid="uid://xooglak4tfcc" path="res://scenes/ui.gd" id="1_ro3t7"]
+[ext_resource type="Script" uid="uid://i4j6230s0hx6" path="res://scripts/control/test_botton.gd" id="2_ro3t7"]
+[ext_resource type="Script" uid="uid://begthl75kskx4" path="res://scripts/control/raise.gd" id="3_5en4g"]
 
 [node name="UI" type="Control" unique_id=912152054]
+light_mask = 512
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ro3t7")
 
-[node name="Buttons" type="Button" parent="." unique_id=1351807498]
+[node name="test" type="Button" parent="." unique_id=264561784]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 498.0
+offset_top = 466.0
+offset_right = 751.0
+offset_bottom = 595.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+text = "Start"
+script = ExtResource("2_ro3t7")
 
-[node name="Betting" type="Button" parent="Buttons" unique_id=1312327988]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 68.0
-offset_top = 142.0
-offset_right = 749.0
-offset_bottom = 455.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 60
-text = "Bet"
-script = ExtResource("1_dj8aq")
+[node name="check" type="Button" parent="." unique_id=2042097663]
+layout_mode = 0
+offset_left = 1084.0
+offset_top = 277.0
+offset_right = 1228.0
+offset_bottom = 349.0
+text = "Check/Call"
 
-[connection signal="pressed" from="Buttons/Betting" to="Buttons/Betting" method="_on_pressed"]
+[node name="Raise" type="Button" parent="." unique_id=1566244479]
+layout_mode = 0
+offset_left = 1079.0
+offset_top = 362.0
+offset_right = 1232.0
+offset_bottom = 439.0
+text = "Bet/Raise"
+script = ExtResource("3_5en4g")
+
+[connection signal="pressed" from="test" to="." method="_on_test_pressed"]
+[connection signal="pressed" from="check" to="." method="_on_check_pressed"]
+[connection signal="pressed" from="Raise" to="." method="_on_raise_pressed"]
+[connection signal="pressed" from="Raise" to="Raise" method="_on_pressed"]

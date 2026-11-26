@@ -1,30 +1,38 @@
 
-
-
 extends Node
 
+signal pot_changed(new_pot)
+
+
 enum Phase {
-	Preflop,
-	Flop,
-	Turn,
-	SHOWDOWN
+	PREFLOP,
+	FLOP,
+	TURN,
+	RIVER,
+	SHOWDOWN,
+	End
 }
 
-@export var status : Phase = Phase.Preflop
+@export var status : Phase = Phase.PREFLOP:
+	set(value):
+		status = value
 
-@export var plot := 0
-
-
-func game_status_update():
-	if status != Phase.SHOWDOWN:
-		status = (status + 1) as Phase
-		return status
+@export var pot := 0:
+	set(value):
+		pot = value
+		pot_changed.emit(value)
 		
-func plotIncrease(amount):
-	plot += amount
-	return plot
+
+@onready var ui: Control = $"../../../UI"
 
 
-		
-		
-		
+func game_status_update(phase):
+	status = phase as Phase
+	return status
+
+func _on_game_action_status_update(sts) -> void:
+	status = sts
+	
+#player bets
+func _on_ui_player_bet(amount) -> void:
+	pot += amount
