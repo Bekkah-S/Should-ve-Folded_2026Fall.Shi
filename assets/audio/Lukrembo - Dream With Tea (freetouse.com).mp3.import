@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://2lbj588vjc4d"
+path="res://.godot/imported/Lukrembo - Dream With Tea (freetouse.com).mp3-afc74096dc9623bf9af2c33526544bf0.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/Lukrembo - Dream With Tea (freetouse.com).mp3"
+dest_files=["res://.godot/imported/Lukrembo - Dream With Tea (freetouse.com).mp3-afc74096dc9623bf9af2c33526544bf0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

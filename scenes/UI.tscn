@@ -1,8 +1,41 @@
 [gd_scene format=3 uid="uid://cnhau4qf48y3m"]
 
 [ext_resource type="Script" uid="uid://xooglak4tfcc" path="res://scenes/ui.gd" id="1_ro3t7"]
-[ext_resource type="Script" uid="uid://i4j6230s0hx6" path="res://scripts/control/test_botton.gd" id="2_ro3t7"]
+[ext_resource type="Script" uid="uid://lnk8l1l0vlrp" path="res://scripts/control/check.gd" id="2_ua6yw"]
 [ext_resource type="Script" uid="uid://begthl75kskx4" path="res://scripts/control/raise.gd" id="3_5en4g"]
+[ext_resource type="Script" uid="uid://vftjulkm4ipl" path="res://scenes/continue.gd" id="3_ua6yw"]
+[ext_resource type="Script" uid="uid://vs6aenhixk14" path="res://scripts/display/panel.gd" id="5_75u2n"]
+[ext_resource type="Script" uid="uid://bvee0ina760t4" path="res://scripts/control/exit_button.gd" id="5_xpksx"]
+[ext_resource type="Script" uid="uid://da0qc1wme02ly" path="res://scripts/display/slider.gd" id="6_3wlde"]
+
+[sub_resource type="Theme" id="Theme_r030d"]
+default_font_size = 23
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aputy"]
+bg_color = Color(0.31764707, 0.31764707, 0.3137255, 0.8901961)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w7enk"]
+bg_color = Color(0.31764707, 0.31764707, 0.3137255, 0.8901961)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukj8e"]
+bg_color = Color(0.31764707, 0.31764707, 0.3137255, 0.8901961)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xpksx"]
+bg_color = Color(0.3193201, 0.3193201, 0.31452268, 0.8901961)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r030d"]
+bg_color = Color(0.33817515, 0.33442983, 0.35939866, 0.6509804)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2fln"]
+bg_color = Color(0.42352942, 0.42352942, 0.4117647, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tamin"]
+bg_color = Color(0.42352942, 0.42352942, 0.4117647, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ua6yw"]
+bg_color = Color(1, 1, 1, 0.6509804)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aputy"]
 
 [node name="UI" type="Control" unique_id=912152054]
 light_mask = 512
@@ -12,37 +45,180 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_r030d")
 script = ExtResource("1_ro3t7")
 
 [node name="test" type="Button" parent="." unique_id=264561784]
 layout_mode = 0
-offset_left = 498.0
-offset_top = 466.0
-offset_right = 751.0
-offset_bottom = 595.0
+offset_left = 500.0
+offset_top = 303.0
+offset_right = 753.0
+offset_bottom = 432.0
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.0
 text = "Start"
-script = ExtResource("2_ro3t7")
 
 [node name="check" type="Button" parent="." unique_id=2042097663]
+visible = false
 layout_mode = 0
 offset_left = 1084.0
-offset_top = 277.0
-offset_right = 1228.0
+offset_top = 273.0
+offset_right = 1230.0
 offset_bottom = 349.0
-text = "Check/Call"
+theme_override_styles/normal = SubResource("StyleBoxFlat_aputy")
+text = "Check"
+script = ExtResource("2_ua6yw")
 
 [node name="Raise" type="Button" parent="." unique_id=1566244479]
+visible = false
 layout_mode = 0
-offset_left = 1079.0
+offset_left = 1085.0
 offset_top = 362.0
 offset_right = 1232.0
 offset_bottom = 439.0
-text = "Bet/Raise"
+theme_override_styles/normal = SubResource("StyleBoxFlat_w7enk")
+text = "Raise"
 script = ExtResource("3_5en4g")
+
+[node name="Fold" type="Button" parent="." unique_id=1356889798]
+visible = false
+layout_mode = 0
+offset_left = 1085.0
+offset_top = 453.0
+offset_right = 1233.0
+offset_bottom = 532.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_ukj8e")
+text = "Fold"
+
+[node name="Call" type="Button" parent="." unique_id=185834815]
+visible = false
+layout_mode = 0
+offset_left = 1085.0
+offset_top = 272.0
+offset_right = 1231.0
+offset_bottom = 347.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_xpksx")
+text = "Call"
+
+[node name="GameOver" type="Panel" parent="." unique_id=48445253]
+visible = false
+layout_mode = 0
+offset_left = 384.0
+offset_top = 175.0
+offset_right = 867.0
+offset_bottom = 521.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r030d")
+
+[node name="continue" type="Button" parent="GameOver" unique_id=2102353084]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 226.0
+offset_right = 219.0
+offset_bottom = 313.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_c2fln")
+text = "Keep Playing?"
+autowrap_mode = 2
+autowrap_trim_flags = 0
+script = ExtResource("3_ua6yw")
+
+[node name="Exit" type="Button" parent="GameOver" unique_id=559265231]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 226.0
+offset_right = 441.0
+offset_bottom = 312.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_tamin")
+text = "Exit"
+script = ExtResource("5_xpksx")
+
+[node name="Label" type="Label" parent="GameOver" unique_id=140552320]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 35.0
+offset_right = 374.0
+offset_bottom = 104.0
+theme_override_font_sizes/font_size = 51
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="." unique_id=299944908]
+visible = false
+layout_mode = 0
+offset_left = 888.0
+offset_top = 305.0
+offset_right = 1071.0
+offset_bottom = 500.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ua6yw")
+script = ExtResource("5_75u2n")
+
+[node name="RaiseBy" type="Label" parent="Panel" unique_id=686913223]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 14.0
+offset_right = 106.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.8862745, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_aputy")
+text = "Raise by:"
+
+[node name="RaiseByDisplay" type="Label" parent="Panel" unique_id=877121806]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 12.0
+offset_right = 134.0
+offset_bottom = 38.0
+
+[node name="VSlider" type="VSlider" parent="Panel" unique_id=1619607728]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 55.0
+offset_right = 169.0
+offset_bottom = 183.0
+max_value = 1000.0
+step = 20.0
+value = 40.0
+ticks_position = 1
+script = ExtResource("6_3wlde")
+
+[node name="AllIn" type="Button" parent="Panel" unique_id=1841904745]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 53.0
+offset_right = 113.0
+offset_bottom = 89.0
+text = "ALL IN!"
+text_overrun_behavior = 1
+
+[node name="HalfPot" type="Button" parent="Panel" unique_id=965447967]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 147.0
+offset_right = 114.0
+offset_bottom = 182.0
+text = "1/2 POT"
+
+[node name="Pot" type="Button" parent="Panel" unique_id=685752753]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 101.0
+offset_right = 114.0
+offset_bottom = 135.0
+text = "POT"
 
 [connection signal="pressed" from="test" to="." method="_on_test_pressed"]
 [connection signal="pressed" from="check" to="." method="_on_check_pressed"]
+[connection signal="pressed" from="check" to="check" method="_on_pressed"]
 [connection signal="pressed" from="Raise" to="." method="_on_raise_pressed"]
 [connection signal="pressed" from="Raise" to="Raise" method="_on_pressed"]
+[connection signal="pressed" from="Fold" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Fold" to="." method="_on_fold_pressed"]
+[connection signal="pressed" from="Call" to="." method="_on_call_pressed"]
+[connection signal="pressed" from="GameOver/continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="GameOver/continue" to="GameOver/continue" method="_on_pressed"]
+[connection signal="pressed" from="GameOver/Exit" to="GameOver/Exit" method="_on_pressed"]
+[connection signal="mouse_entered" from="Panel" to="Panel" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Panel" to="Panel" method="_on_mouse_exited"]
+[connection signal="slider_change" from="Panel" to="." method="_on_panel_slider_change"]
+[connection signal="value_changed" from="Panel/VSlider" to="Panel" method="_on_v_slider_value_changed"]

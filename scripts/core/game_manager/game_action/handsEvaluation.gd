@@ -5,20 +5,21 @@ extends Node
 
 
 enum Hands {
-	ROYAL_FLUSH,
-	STRAIGHT_FLUSH,
-	FOUR_OF_A_KIND,
-	FULL_HOUSE,
-	FLUSH,
-	STRAIGHT,
-	THREE_OF_A_KIND,
-	TWO_PAIRS,
-	PAIR,
-	HIGH_CARD
+	ROYAL_FLUSH,#0
+	STRAIGHT_FLUSH,#1
+	FOUR_OF_A_KIND,#2
+	FULL_HOUSE,#3
+	FLUSH,#4
+	STRAIGHT,#5
+	THREE_OF_A_KIND,#6
+	TWO_PAIRS,#7
+	PAIR,#8
+	HIGH_CARD#9
 }
 
 var playerHand = Hands
-
+var player1hand = []
+var player2hand = []
 #evaluating:
 func evaluate(hand):
 	if royalFlush(hand):
@@ -50,6 +51,7 @@ func evaluate(hand):
 #player hand evaluation
 var player_hand_rank := 0
 
+
 func rankHand(playerHand):
 	return evaluate(playerHand)
 	
@@ -61,31 +63,124 @@ func bestHand(list_of_players, list_of_hands):
 		hand_rank.append(evaluate(hand))
 	for i in range(len(list_of_players)):
 		rankDic[list_of_players[i]] = hand_rank[i]
-	return rankDic
 	
-func bestHand_compared(rankDic):
-	var highestHand = ""
-	if rankDic[0] > rankDic[1]:
-		highestHand = rankDic.keys()[0]
-	elif rankDic[0] == rankDic[1]:
-		tieBreaker(list_of_players, list_of_hands)
-	return highestHand
+	if rankDic[list_of_players[1]] != rankDic[list_of_players[0]]:
+		return rankDic.find_key(rankDic.values().min())
+
 		
-func final_evaluation(list_of_players, list_of_hands):
-	return bestHand_compared(bestHand(list_of_players,list_of_hands))
-
-func tieBreaker(list_of_players, list_of_hands):
-	
-	
-	
-	
-	
-
-func showdownForEva():
-	print(game_action.showdownC)
-	return game_action.showdownC
+	elif rankDic[list_of_players[1]] == rankDic[list_of_players[0]]:
+		if str(rankDic[list_of_players[1]]) in "23678" and str(rankDic[list_of_players[0]]) in "23678":
+			return tieBreakerPairs(list_of_players, list_of_hands)
+		elif str(rankDic[list_of_players[1]]) in "01459" and str(rankDic[list_of_players[0]]) in "01459":
+			return tieBreakerHighcard(list_of_players, list_of_hands)
 
 
+#tie breaker for flush or straight/ repeating cards:
+func tieBreakerPairs(list_of_players, list_of_hands):
+	var rankList1 = []
+	for card in list_of_hands[0]:
+		rankList1.append(int(card.rank))
+	rankList1.sort()
+	var rankList2 = []
+	for card in list_of_hands[1]:
+		rankList2.append(int(card.rank))
+	rankList2.sort()
+	
+	#find repetition:
+	var rep1 = 100
+	var repDict1 = {}
+	for i in rankList1:
+		repDict1[i] = repDict1.get(i, 0) + 1
+		rep1 = i
+	for k in repDict1.keys():
+		if repDict1[k] == 1:
+			repDict1.erase(k)
+	var bigRepValue1 = repDict1.find_key(repDict1.values().max())
+	var smallRepValue1 = 0
+	if repDict1.size() > 1:
+		smallRepValue1 = repDict1.find_key(repDict1.values().min())
+	
+	#print(repDict1)
+	#print(bigRepValue1)
+	
+	var repDict2 = {}
+	var rep2 = 100
+	for i in rankList2:
+		repDict2[i] = repDict2.get(i, 0) + 1
+		rep2 = i
+	for k in repDict2.keys():
+		if repDict2[k] == 1:
+			repDict2.erase(k)
+	var bigRepValue2 = repDict2.find_key(repDict2.values().max())
+	var smallRepValue2 = 0
+	if repDict2.size() > 1:
+		smallRepValue2 = repDict2.find_key(repDict2.values().min())
+	#print(repDict2)
+	#print(bigRepValue2)
+	
+	
+	var winner : String
+	if bigRepValue1 > bigRepValue2:
+		winner = list_of_players[0]
+	elif bigRepValue1 < bigRepValue2:
+		winner = list_of_players[1]
+	elif bigRepValue1 == bigRepValue2:
+		if smallRepValue1 > smallRepValue2:
+			winner = list_of_players[0]
+		elif smallRepValue1 < smallRepValue2:
+			winner = list_of_players[1]
+		else:
+			var hand1 : Array = rankList1.duplicate()
+			hand1.erase(bigRepValue1)
+			hand1.erase(smallRepValue1)
+			hand1.sort()
+			hand1.reverse()
+			var hand2 : Array = rankList2.duplicate()
+			hand2.erase(bigRepValue2)
+			hand2.erase(smallRepValue2)
+			hand2.sort()
+			hand2.reverse()
+			
+			for n in range(3):
+				if hand1[n] > hand2[n]:
+					winner = list_of_players[0]
+					return winner
+				elif hand1[n] < hand2[n]:
+					winner = list_of_players[1]
+					return winner
+				else:
+					winner = "It's a tie!"
+			
+	
+	return winner
+	
+func tieBreakerHighcard(list_of_players, list_of_hands):
+	var rankList1 = []
+	for card in list_of_hands[0]:
+		rankList1.append(int(card.rank))
+	rankList1.sort()
+	rankList1.reverse()
+	var rankList2 = []
+	for card in list_of_hands[1]:
+		rankList2.append(int(card.rank))
+	rankList2.sort()
+	rankList2.reverse()
+	var winner = null
+	for n in range(5):
+		if rankList1[n] > rankList2[n]:
+			winner = list_of_players[0]
+			return winner
+		elif rankList1[n] < rankList2[n]:
+			winner = list_of_players[1]
+			return winner
+		else:
+			winner = "It's a tie!"
+	return winner
+			
+	
+	
+	
+	
 
 #hands: 
 
@@ -108,7 +203,7 @@ func straight(hand):
 		rankList.append(1)
 	rankList.sort()
 	var s = 0
-	var rankNum = 0
+	var rankNum = -100
 	for item in rankList:
 		if item == int(rankNum) + 1:
 			s += 1
@@ -130,8 +225,7 @@ func pair(hand):
 	for i in rankList:
 		if i == num:
 			return playerHand["PAIR"]
-		else:
-			num = i
+		num = i
 	return false
 	
 func twoPairs(hand):
@@ -146,8 +240,7 @@ func twoPairs(hand):
 			p += 1
 			if p == 2:
 				return playerHand["TWO_PAIRS"]
-		else:
-			num = i
+		num = i
 	return false
 	
 func threeOfAKind(hand):
@@ -210,8 +303,7 @@ func fullHouse(hand):
 				p += 1
 				if p == 3:
 					return playerHand["FULL_HOUSE"]
-			else:
-				num = i
+			num = i
 	return false
 	
 	

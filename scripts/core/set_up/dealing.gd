@@ -39,6 +39,7 @@ func deal_bot(botHand):
 	deck.shuffle()
 	for item in range(0,2):
 		botHand.append(deck.pop_back())
+	
 
 #card reveal
 func showACard(card, slot):

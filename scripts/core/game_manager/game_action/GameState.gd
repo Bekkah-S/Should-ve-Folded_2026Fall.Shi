@@ -23,7 +23,10 @@ enum Phase {
 		pot_changed.emit(value)
 		
 
-@onready var ui: Control = $"../../../UI"
+
+
+
+
 
 
 func game_status_update(phase):
@@ -36,3 +39,7 @@ func _on_game_action_status_update(sts) -> void:
 #player bets
 func _on_ui_player_bet(amount) -> void:
 	pot += amount
+
+
+func _on_game_action_end_round() -> void:
+	pot = 0

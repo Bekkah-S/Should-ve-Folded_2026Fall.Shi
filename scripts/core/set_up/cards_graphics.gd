@@ -1,6 +1,6 @@
 extends TextureRect
 
-const card_file = "res://assets/cards/dark/"
+const card_file = "res://assets/cards/light/"
 
 const SUIT_NAME = ["H", "P", "C", "D"]
 const RANK_NAME = {11:"J", 12:"Q", 13: "K", 14:"A"}

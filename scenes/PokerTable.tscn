@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://h0wyolm526p0" path="res://assets/blue-poker-mat.png" id="1_ptthu"]
 [ext_resource type="Script" uid="uid://ubfnbspad1pf" path="res://scenes/poker_table.gd" id="1_uioas"]
+[ext_resource type="Texture2D" uid="uid://b11dvw4dgu4go" path="res://assets/IMG_5906.JPG" id="2_d4orp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uioas"]
 
@@ -9,18 +10,15 @@
 script = ExtResource("1_uioas")
 
 [node name="BluePokerMat" type="Sprite2D" parent="." unique_id=85114159]
-modulate = Color(0.50980395, 0.42352942, 0.42352942, 1)
-self_modulate = Color(1.449544, 1.0773298, 1.0359727, 1)
 material = SubResource("ShaderMaterial_uioas")
-position = Vector2(628, 360.00003)
-scale = Vector2(1.6226414, 2.4732392)
-texture = ExtResource("1_ptthu")
-region_enabled = true
+position = Vector2(638.5, 359)
+scale = Vector2(0.8367217, 0.83592016)
+texture = ExtResource("2_d4orp")
 region_rect = Rect2(82.97422, 332.2514, 848.5704, 355.54626)
 
 [node name="BluePokerMat2" type="Sprite2D" parent="." unique_id=1689202395]
-modulate = Color(0.50980395, 0.42352942, 0.42352942, 1)
-self_modulate = Color(0.97, 0.97, 0.97, 1)
+light_mask = 0
+visibility_layer = 0
 position = Vector2(628, 354)
 scale = Vector2(2.6188056, 3.0555682)
 texture = ExtResource("1_ptthu")

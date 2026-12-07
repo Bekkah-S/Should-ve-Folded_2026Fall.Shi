@@ -7,5 +7,4 @@ func _ready() -> void:
 	_on_pot_changed(game_status.pot)
 	
 func _on_pot_changed(new_pot):
-	print(new_pot)
 	text = "Pot: "+ str(new_pot)

@@ -1,6 +1,7 @@
 extends Label
-@onready var game_status: Node = $"../../GameManager/GameAction/GameStatus"
+
 @onready var player_status: Node = $"../../GameManager/GameAction/PlayerStatus"
+@onready var game_status: Node = $"../../GameManager/GameAction/GameStatus"
 
 
 func _ready() -> void:
@@ -10,5 +11,4 @@ func _ready() -> void:
 
 
 func _on_player_chips(playerChips) -> void:
-	print(playerChips)
-	text = str(playerChips)
+	text = "Total chips: " + str(playerChips)

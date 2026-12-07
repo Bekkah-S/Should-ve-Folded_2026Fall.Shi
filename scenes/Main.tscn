@@ -12,42 +12,32 @@
 [ext_resource type="Script" uid="uid://bl08rflubaerk" path="res://scripts/control/pot.gd" id="9_wp0k4"]
 [ext_resource type="Script" uid="uid://ccciayoiqkaux" path="res://scripts/core/set_up/cards_graphics.gd" id="10_wp0k4"]
 [ext_resource type="Script" uid="uid://b8va375cgunie" path="res://scenes/player_chips.gd" id="11_bjd11"]
+[ext_resource type="Script" uid="uid://dhewja52cut1t" path="res://scripts/display/bot1Chips.gd" id="12_qmy6f"]
+[ext_resource type="Script" uid="uid://t7muqapbux0b" path="res://scripts/display/bot_action.gd" id="13_mwfav"]
+[ext_resource type="Script" uid="uid://sg3ovcobsxji" path="res://scripts/display/player_action_dis.gd" id="14_fs0b5"]
+[ext_resource type="Texture2D" uid="uid://c8cytfe51ce4m" path="res://assets/big_blind.png" id="15_2ofn6"]
+[ext_resource type="PackedScene" uid="uid://ddtbsai1ysvt4" path="res://card_animation.tscn" id="15_3p2gp"]
+[ext_resource type="AudioStream" uid="uid://b87cxgrqnbn15" path="res://assets/audio/Poker check sound effect.mp3" id="16_cvmbd"]
+[ext_resource type="Texture2D" uid="uid://c24j3nui2qcqx" path="res://assets/Untitled.png" id="16_xa025"]
+[ext_resource type="AudioStream" uid="uid://wg4l0cirjbaa" path="res://assets/audio/oxidvideos-taking-playing-card-3-522513.mp3" id="17_ft6cd"]
+[ext_resource type="AudioStream" uid="uid://c81lj8qi8h3s6" path="res://assets/audio/oxidvideos-shuffling-deck-of-cards-522518.mp3" id="18_bb450"]
+[ext_resource type="AudioStream" uid="uid://bjdpahsr00lqj" path="res://assets/audio/freesound_community-poker-chip-dropping-80329.mp3" id="20_1nqs0"]
+[ext_resource type="AudioStream" uid="uid://bf6g7g2nkxjjo" path="res://assets/audio/oxidvideos-placing-poker-chips-522515.mp3" id="21_1iba3"]
+[ext_resource type="AudioStream" uid="uid://0x3hqd6gbbkf" path="res://assets/audio/Pufino - Fantasy (freetouse.com).mp3" id="21_ebg2g"]
+[ext_resource type="AudioStream" uid="uid://bxlml4a8m78ou" path="res://assets/audio/Lukrembo - Dreaming After Work (freetouse.com).mp3" id="22_2ofn6"]
+[ext_resource type="AudioStream" uid="uid://dr86b001w7nag" path="res://assets/audio/miraclei-sample_deny_error04_kofi_by_miraclei-360158.mp3" id="22_36rkl"]
+[ext_resource type="AudioStream" uid="uid://2lbj588vjc4d" path="res://assets/audio/Lukrembo - Dream With Tea (freetouse.com).mp3" id="23_xa025"]
 
-[sub_resource type="GDScript" id="GDScript_q8u5g"]
-script/source = "extends Node
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
-[sub_resource type="GDScript" id="GDScript_lhr70"]
-script/source = "extends Node
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r030d"]
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+corner_detail = 20
 
 [node name="Main" type="Node" unique_id=525209485]
 
 [node name="Setup" type="Node" parent="." unique_id=414588266]
-
-[node name="Deck3" type="Node" parent="Setup" unique_id=1095122121]
-script = ExtResource("3_rarhs")
-metadata/_custom_type_script = "uid://gf1k6qyi04u8"
 
 [node name="Dealing" type="Node" parent="Setup" unique_id=372825122]
 unique_name_in_owner = true
@@ -57,14 +47,6 @@ script = ExtResource("1_elqb8")
 script = ExtResource("3_rarhs")
 
 [node name="GameManager" type="Node" parent="." unique_id=1354528306]
-
-[node name="PlayerAction" type="Node" parent="GameManager" unique_id=936842743]
-
-[node name="Betting" type="Node" parent="GameManager/PlayerAction" unique_id=1133059273]
-script = SubResource("GDScript_q8u5g")
-
-[node name="FoldCheck" type="Node" parent="GameManager/PlayerAction" unique_id=2048818086]
-script = SubResource("GDScript_lhr70")
 
 [node name="GameAction" type="Node" parent="GameManager" unique_id=44036923]
 script = ExtResource("5_jlsqs")
@@ -92,110 +74,237 @@ offset_bottom = 40.0
 script = ExtResource("10_wp0k4")
 
 [node name="PlayerCard1" type="TextureRect" parent="PokerTable" unique_id=229760698]
-offset_left = 514.6683
-offset_top = 498.21857
-offset_right = 646.1167
-offset_bottom = 671.32983
-rotation = -0.23921672
-scale = Vector2(1.0394856, 1.1730844)
-pivot_offset = Vector2(53.85034, 87.11322)
+offset_left = 504.0
+offset_top = 535.0
+offset_right = 607.7676
+offset_bottom = 700.0
+rotation = -0.21451505
 expand_mode = 1
 script = ExtResource("10_wp0k4")
 
 [node name="PlayerCard2" type="TextureRect" parent="PokerTable" unique_id=457996282]
-offset_left = 647.1919
-offset_top = 467.51733
-offset_right = 789.164
-offset_bottom = 670.19244
-rotation = 0.26881927
+offset_left = 633.68054
+offset_top = 513.24506
+offset_right = 739.24384
+offset_bottom = 679.4549
+rotation = 0.2769905
 expand_mode = 1
 script = ExtResource("10_wp0k4")
 
 [node name="CC1" type="TextureRect" parent="PokerTable" unique_id=1302154101]
-offset_left = 315.0
-offset_top = 276.0
-offset_right = 413.0
-offset_bottom = 431.0
+offset_left = 312.0
+offset_top = 271.0
+offset_right = 415.0
+offset_bottom = 436.0
 expand_mode = 1
 script = ExtResource("10_wp0k4")
 
 [node name="CC2" type="TextureRect" parent="PokerTable" unique_id=989703715]
-offset_left = 446.0
-offset_top = 275.0
-offset_right = 544.0
-offset_bottom = 431.0
+offset_left = 443.0
+offset_top = 274.0
+offset_right = 543.0
+offset_bottom = 435.0
 expand_mode = 1
 script = ExtResource("10_wp0k4")
 
 [node name="CC3" type="TextureRect" parent="PokerTable" unique_id=1402534655]
-offset_left = 577.0
-offset_top = 275.0
-offset_right = 674.0
-offset_bottom = 432.0
+offset_left = 576.0
+offset_top = 272.0
+offset_right = 678.0
+offset_bottom = 435.0
 expand_mode = 1
 script = ExtResource("10_wp0k4")
 
 [node name="TC" type="TextureRect" parent="PokerTable" unique_id=824788554]
-offset_left = 709.0
-offset_top = 275.0
+offset_left = 706.0
+offset_top = 273.0
 offset_right = 806.0
-offset_bottom = 432.0
+offset_bottom = 434.0
 expand_mode = 1
 script = ExtResource("10_wp0k4")
 
 [node name="RC" type="TextureRect" parent="PokerTable" unique_id=1823634023]
-offset_left = 839.0
-offset_top = 276.0
-offset_right = 937.0
+offset_left = 840.0
+offset_top = 272.0
+offset_right = 940.0
 offset_bottom = 432.0
 expand_mode = 1
 script = ExtResource("10_wp0k4")
 
-[node name="potLable" type="Label" parent="PokerTable" unique_id=1549433023]
-offset_left = 89.0
-offset_top = 48.0
-offset_right = 171.0
-offset_bottom = 97.0
-script = ExtResource("9_wp0k4")
-
 [node name="BotCard1" type="TextureRect" parent="PokerTable" unique_id=2051968068]
-offset_left = 529.0
-offset_top = 32.0
-offset_right = 623.0
-offset_bottom = 175.0
+offset_left = 514.0
+offset_top = 11.0
+offset_right = 615.0
+offset_bottom = 162.0
 expand_mode = 1
 script = ExtResource("10_wp0k4")
 
 [node name="BotCard2" type="TextureRect" parent="PokerTable" unique_id=891338938]
-offset_left = 631.0
-offset_top = 30.0
-offset_right = 729.0
-offset_bottom = 176.0
+offset_left = 627.0
+offset_top = 11.0
+offset_right = 728.0
+offset_bottom = 161.0
 expand_mode = 1
 script = ExtResource("10_wp0k4")
 
+[node name="potLable" type="Label" parent="PokerTable" unique_id=1549433023]
+offset_left = 254.0
+offset_top = 501.0
+offset_right = 355.0
+offset_bottom = 538.0
+theme_override_font_sizes/font_size = 24
+script = ExtResource("9_wp0k4")
+
 [node name="PlayerChips" type="Label" parent="PokerTable" unique_id=710959467]
-offset_left = 898.0
-offset_top = 649.0
-offset_right = 1009.0
-offset_bottom = 686.0
+offset_left = 871.0
+offset_top = 643.0
+offset_right = 982.0
+offset_bottom = 687.0
+theme_override_font_sizes/font_size = 22
 script = ExtResource("11_bjd11")
 
+[node name="bot1Chips" type="Label" parent="PokerTable" unique_id=279765967]
+offset_left = 366.0
+offset_top = 36.0
+offset_right = 452.0
+offset_bottom = 79.0
+theme_override_font_sizes/font_size = 22
+script = ExtResource("12_qmy6f")
+
+[node name="botActionDisplay" type="Label" parent="PokerTable" unique_id=636031715]
+offset_left = 798.0
+offset_top = 145.0
+offset_right = 929.0
+offset_bottom = 216.0
+theme_override_font_sizes/font_size = 29
+script = ExtResource("13_mwfav")
+
+[node name="playerActionDisplay" type="Label" parent="PokerTable" unique_id=1310237642]
+offset_left = 853.0
+offset_top = 524.0
+offset_right = 1055.0
+offset_bottom = 606.0
+theme_override_font_sizes/font_size = 29
+script = ExtResource("14_fs0b5")
+
+[node name="CardAnimation" parent="PokerTable" unique_id=1999429035 instance=ExtResource("15_3p2gp")]
+offset_left = 142.86676
+offset_top = 225.72705
+offset_right = 225.95029
+offset_bottom = 350.63684
+rotation = -0.013674498
+stretch_mode = 0
+
+[node name="DeckPos" type="Control" parent="PokerTable" unique_id=203777032]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 140.86603
+offset_top = 191.04633
+offset_right = 211.1515
+offset_bottom = 293.9165
+rotation = -1.5529993
+
+[node name="BB" type="Panel" parent="PokerTable" unique_id=920765920]
+modulate = Color(0.35197568, 0.4862011, 1.0734373, 1)
+clip_children = 1
+offset_left = 192.0
+offset_top = 380.0
+offset_right = 240.0
+offset_bottom = 427.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r030d")
+
+[node name="TextureRect" type="TextureRect" parent="PokerTable/BB" unique_id=2125846011]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -13.0
+offset_right = 53.0
+offset_bottom = 57.0
+texture = ExtResource("15_2ofn6")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SB" type="Panel" parent="PokerTable" unique_id=1779665579]
+clip_children = 1
+offset_left = 236.0
+offset_top = 413.0
+offset_right = 284.0
+offset_bottom = 461.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r030d")
+
+[node name="TextureRect" type="TextureRect" parent="PokerTable/SB" unique_id=1766960190]
+modulate = Color(0.7285387, 0.7285387, 0.7285387, 1)
+layout_mode = 0
+offset_left = -5.0
+offset_top = -2.0
+offset_right = 54.0
+offset_bottom = 49.0
+texture = ExtResource("16_xa025")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="UI" parent="." unique_id=912152054 instance=ExtResource("1_bjd11")]
-offset_left = -2.0
-offset_top = -1.0
-offset_right = -2.0
-offset_bottom = -1.0
+offset_left = 4.0
+offset_top = -6.0
+offset_right = 4.0
+offset_bottom = -6.0
+
+[node name="Audios" type="Node" parent="." unique_id=777093105]
+
+[node name="Check" type="AudioStreamPlayer2D" parent="Audios" unique_id=391761002]
+stream = ExtResource("16_cvmbd")
+volume_db = 4.532
+pitch_scale = 1.31
+
+[node name="Dealing" type="AudioStreamPlayer2D" parent="Audios" unique_id=1631850297]
+stream = ExtResource("17_ft6cd")
+volume_db = 2.299
+
+[node name="Shuffling" type="AudioStreamPlayer2D" parent="Audios" unique_id=1893651553]
+stream = ExtResource("18_bb450")
+volume_db = 0.325
+
+[node name="calling" type="AudioStreamPlayer2D" parent="Audios" unique_id=1541958595]
+stream = ExtResource("20_1nqs0")
+volume_db = 1.149
+
+[node name="folding" type="AudioStreamPlayer2D" parent="Audios" unique_id=1007686722]
+stream = ExtResource("22_36rkl")
+volume_db = 5.836
+pitch_scale = 0.2
+
+[node name="raising" type="AudioStreamPlayer2D" parent="Audios" unique_id=697861543]
+stream = ExtResource("21_1iba3")
+volume_db = 2.299
+
+[node name="BGM1" type="AudioStreamPlayer2D" parent="Audios" unique_id=1031265086]
+stream = ExtResource("21_ebg2g")
+autoplay = true
+
+[node name="BGM2" type="AudioStreamPlayer2D" parent="Audios" unique_id=642977405]
+stream = ExtResource("22_2ofn6")
+
+[node name="BGM3" type="AudioStreamPlayer2D" parent="Audios" unique_id=286256159]
+stream = ExtResource("23_xa025")
 
 [connection signal="bot_startAction" from="GameManager/GameAction" to="GameManager/GameAction/Bot1" method="_on_game_action_bot_start_action"]
-[connection signal="status_update" from="GameManager/GameAction" to="Setup/Deck3" method="_on_game_action_status_update"]
+[connection signal="end_round" from="GameManager/GameAction" to="GameManager/GameAction/GameStatus" method="_on_game_action_end_round"]
+[connection signal="end_round" from="GameManager/GameAction" to="UI" method="_on_game_action_end_round"]
+[connection signal="players_turn" from="GameManager/GameAction" to="UI" method="_on_game_action_players_turn"]
 [connection signal="status_update" from="GameManager/GameAction" to="GameManager/GameAction/GameStatus" method="_on_game_action_status_update"]
 [connection signal="player_chips" from="GameManager/GameAction/PlayerStatus" to="PokerTable/PlayerChips" method="_on_player_status_player_chips"]
 [connection signal="bot_acted" from="GameManager/GameAction/Bot1" to="UI" method="_on_bot_1_bot_acted"]
+[connection signal="bot_action_taken" from="GameManager/GameAction/Bot1" to="UI" method="_on_bot_1_bot_action_taken"]
 [connection signal="bot_acted" from="UI" to="GameManager/GameAction" method="_on_ui_bot_acted"]
+[connection signal="bot_action_display" from="UI" to="PokerTable/botActionDisplay" method="_on_ui_bot_action_display"]
 [connection signal="everyone_acted" from="UI" to="GameManager/GameAction" method="_on_ui_everyone_acted"]
+[connection signal="new_round" from="UI" to="GameManager/GameAction" method="_on_ui_new_round"]
+[connection signal="new_round" from="UI" to="GameManager/GameAction/Bot1" method="_on_ui_new_round"]
 [connection signal="player_acted" from="UI" to="GameManager/GameAction" method="_on_ui_player_acted"]
+[connection signal="player_action_display" from="UI" to="PokerTable/playerActionDisplay" method="_on_ui_player_action_display"]
+[connection signal="player_action_taken" from="UI" to="UI" method="_on_player_action_taken"]
 [connection signal="player_bet" from="UI" to="GameManager/GameAction/PlayerStatus" method="_on_ui_player_bet"]
 [connection signal="player_bet" from="UI" to="GameManager/GameAction/GameStatus" method="_on_ui_player_bet"]
+[connection signal="player_bet" from="UI" to="GameManager/GameAction/Bot1" method="_on_ui_player_bet"]
+[connection signal="player_folded" from="UI" to="GameManager/GameAction" method="_on_ui_player_folded"]
+[connection signal="player_folded" from="UI" to="GameManager/GameAction/PlayerStatus" method="_on_ui_player_folded"]
 [connection signal="pressed_deal" from="UI" to="GameManager/GameAction" method="_on_ui_pressed_deal"]
-[connection signal="pressed_deal" from="UI" to="UI" method="_on_pressed_deal"]

@@ -17,4 +17,13 @@ func bet(amount):
 
 
 func _on_ui_player_bet(amount) -> void:
-	currentChips -= ui.amount
+	currentChips -= amount
+
+
+#check if fold
+
+var player_has_folded = false
+
+
+func _on_ui_player_folded() -> void:
+	player_has_folded = true
