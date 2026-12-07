@@ -4,14 +4,14 @@
 [ext_resource type="Script" uid="uid://dsyrwet06iv3v" path="res://scripts/core/set_up/dealing.gd" id="1_elqb8"]
 [ext_resource type="Script" uid="uid://gf1k6qyi04u8" path="res://scripts/core/set_up/deck.gd" id="3_rarhs"]
 [ext_resource type="Script" uid="uid://yirhklgoqch7" path="res://scripts/Bots/bot1.gd" id="3_wp0k4"]
-[ext_resource type="Script" uid="uid://bcovqf768e6or" path="res://scripts/core/game_manager/game_action/PokerEngine.gd" id="5_jlsqs"]
-[ext_resource type="Script" uid="uid://dl4soxyif56hm" path="res://scripts/core/game_manager/game_action/handsEvaluation.gd" id="6_jlsqs"]
-[ext_resource type="Script" uid="uid://0npk82uysih5" path="res://scripts/core/game_manager/game_action/PlayerState.gd" id="6_q8u5g"]
-[ext_resource type="Script" uid="uid://gx0hfvtdr7us" path="res://scripts/core/game_manager/game_action/GameState.gd" id="7_lhr70"]
+[ext_resource type="Script" uid="uid://bcovqf768e6or" path="res://scripts/core/game_action/PokerEngine.gd" id="5_jlsqs"]
+[ext_resource type="Script" uid="uid://dl4soxyif56hm" path="res://scripts/core/game_action/handsEvaluation.gd" id="6_jlsqs"]
+[ext_resource type="Script" uid="uid://0npk82uysih5" path="res://scripts/core/game_action/PlayerState.gd" id="6_q8u5g"]
+[ext_resource type="Script" uid="uid://gx0hfvtdr7us" path="res://scripts/core/game_action/GameState.gd" id="7_lhr70"]
 [ext_resource type="PackedScene" uid="uid://dsq8aq36ayxis" path="res://scenes/PokerTable.tscn" id="9_lhr70"]
 [ext_resource type="Script" uid="uid://bl08rflubaerk" path="res://scripts/control/pot.gd" id="9_wp0k4"]
 [ext_resource type="Script" uid="uid://ccciayoiqkaux" path="res://scripts/core/set_up/cards_graphics.gd" id="10_wp0k4"]
-[ext_resource type="Script" uid="uid://b8va375cgunie" path="res://scenes/player_chips.gd" id="11_bjd11"]
+[ext_resource type="Script" uid="uid://b8va375cgunie" path="res://scripts/display/player_chips.gd" id="11_bjd11"]
 [ext_resource type="Script" uid="uid://dhewja52cut1t" path="res://scripts/display/bot1Chips.gd" id="12_qmy6f"]
 [ext_resource type="Script" uid="uid://t7muqapbux0b" path="res://scripts/display/bot_action.gd" id="13_mwfav"]
 [ext_resource type="Script" uid="uid://sg3ovcobsxji" path="res://scripts/display/player_action_dis.gd" id="14_fs0b5"]
@@ -27,6 +27,8 @@
 [ext_resource type="AudioStream" uid="uid://bxlml4a8m78ou" path="res://assets/audio/Lukrembo - Dreaming After Work (freetouse.com).mp3" id="22_2ofn6"]
 [ext_resource type="AudioStream" uid="uid://dr86b001w7nag" path="res://assets/audio/miraclei-sample_deny_error04_kofi_by_miraclei-360158.mp3" id="22_36rkl"]
 [ext_resource type="AudioStream" uid="uid://2lbj588vjc4d" path="res://assets/audio/Lukrembo - Dream With Tea (freetouse.com).mp3" id="23_xa025"]
+[ext_resource type="AudioStream" uid="uid://b2wl55ruws1o8" path="res://assets/audio/poker_face.mp3" id="28_e2s0e"]
+[ext_resource type="AudioStream" uid="uid://cpieg2rggx3w8" path="res://assets/audio/mpircek-f-371148.mp3" id="28_ma7h6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r030d"]
 corner_radius_top_left = 60
@@ -261,11 +263,11 @@ volume_db = 2.299
 
 [node name="Shuffling" type="AudioStreamPlayer2D" parent="Audios" unique_id=1893651553]
 stream = ExtResource("18_bb450")
-volume_db = 0.325
+volume_db = 1.115
 
 [node name="calling" type="AudioStreamPlayer2D" parent="Audios" unique_id=1541958595]
 stream = ExtResource("20_1nqs0")
-volume_db = 1.149
+volume_db = 1.329
 
 [node name="folding" type="AudioStreamPlayer2D" parent="Audios" unique_id=1007686722]
 stream = ExtResource("22_36rkl")
@@ -278,6 +280,7 @@ volume_db = 2.299
 
 [node name="BGM1" type="AudioStreamPlayer2D" parent="Audios" unique_id=1031265086]
 stream = ExtResource("21_ebg2g")
+volume_db = 2.168
 autoplay = true
 
 [node name="BGM2" type="AudioStreamPlayer2D" parent="Audios" unique_id=642977405]
@@ -285,6 +288,16 @@ stream = ExtResource("22_2ofn6")
 
 [node name="BGM3" type="AudioStreamPlayer2D" parent="Audios" unique_id=286256159]
 stream = ExtResource("23_xa025")
+
+[node name="winner" type="AudioStreamPlayer2D" parent="Audios" unique_id=979558921]
+stream = ExtResource("28_e2s0e")
+volume_db = 5.171
+pitch_scale = 1.27
+
+[node name="loser" type="AudioStreamPlayer2D" parent="Audios" unique_id=321310455]
+stream = ExtResource("28_ma7h6")
+volume_db = 2.298
+pitch_scale = 1.31
 
 [connection signal="bot_startAction" from="GameManager/GameAction" to="GameManager/GameAction/Bot1" method="_on_game_action_bot_start_action"]
 [connection signal="end_round" from="GameManager/GameAction" to="GameManager/GameAction/GameStatus" method="_on_game_action_end_round"]

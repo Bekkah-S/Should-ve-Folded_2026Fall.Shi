@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://cnhau4qf48y3m"]
 
-[ext_resource type="Script" uid="uid://xooglak4tfcc" path="res://scenes/ui.gd" id="1_ro3t7"]
+[ext_resource type="Script" uid="uid://xooglak4tfcc" path="res://scripts/control/ui.gd" id="1_xpksx"]
 [ext_resource type="Script" uid="uid://lnk8l1l0vlrp" path="res://scripts/control/check.gd" id="2_ua6yw"]
 [ext_resource type="Script" uid="uid://begthl75kskx4" path="res://scripts/control/raise.gd" id="3_5en4g"]
-[ext_resource type="Script" uid="uid://vftjulkm4ipl" path="res://scenes/continue.gd" id="3_ua6yw"]
+[ext_resource type="Script" uid="uid://vftjulkm4ipl" path="res://scripts/control/continue.gd" id="4_xpksx"]
 [ext_resource type="Script" uid="uid://vs6aenhixk14" path="res://scripts/display/panel.gd" id="5_75u2n"]
 [ext_resource type="Script" uid="uid://bvee0ina760t4" path="res://scripts/control/exit_button.gd" id="5_xpksx"]
 [ext_resource type="Script" uid="uid://da0qc1wme02ly" path="res://scripts/display/slider.gd" id="6_3wlde"]
+[ext_resource type="Script" uid="uid://8305huhxw7rc" path="res://scripts/display/showdown_label.gd" id="6_24e4x"]
+[ext_resource type="Script" uid="uid://p7x7ds57pl3h" path="res://scripts/display/hands_label.gd" id="7_ukj8e"]
 
 [sub_resource type="Theme" id="Theme_r030d"]
 default_font_size = 23
@@ -24,13 +26,13 @@ bg_color = Color(0.31764707, 0.31764707, 0.3137255, 0.8901961)
 bg_color = Color(0.3193201, 0.3193201, 0.31452268, 0.8901961)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r030d"]
-bg_color = Color(0.33817515, 0.33442983, 0.35939866, 0.6509804)
+bg_color = Color(0.26573348, 0.26252693, 0.28497267, 0.85882354)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2fln"]
-bg_color = Color(0.42352942, 0.42352942, 0.4117647, 1)
+bg_color = Color(0.5771532, 0.5771532, 0.5616116, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tamin"]
-bg_color = Color(0.42352942, 0.42352942, 0.4117647, 1)
+bg_color = Color(0.5764706, 0.5764706, 0.56078434, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ua6yw"]
 bg_color = Color(1, 1, 1, 0.6509804)
@@ -46,7 +48,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_r030d")
-script = ExtResource("1_ro3t7")
+script = ExtResource("1_xpksx")
 
 [node name="test" type="Button" parent="." unique_id=264561784]
 layout_mode = 0
@@ -119,7 +121,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_c2fln")
 text = "Keep Playing?"
 autowrap_mode = 2
 autowrap_trim_flags = 0
-script = ExtResource("3_ua6yw")
+script = ExtResource("4_xpksx")
 
 [node name="Exit" type="Button" parent="GameOver" unique_id=559265231]
 layout_mode = 0
@@ -131,7 +133,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_tamin")
 text = "Exit"
 script = ExtResource("5_xpksx")
 
-[node name="Label" type="Label" parent="GameOver" unique_id=140552320]
+[node name="GOLabel" type="Label" parent="GameOver" unique_id=140552320]
 layout_mode = 0
 offset_left = 116.0
 offset_top = 35.0
@@ -141,6 +143,28 @@ theme_override_font_sizes/font_size = 51
 text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ShowdownLabel" type="Label" parent="GameOver" unique_id=1743359517]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 92.0
+offset_right = 339.0
+offset_bottom = 141.0
+theme_override_font_sizes/font_size = 37
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("6_24e4x")
+
+[node name="hands_label" type="Label" parent="GameOver" unique_id=786839919]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 137.0
+offset_right = 356.0
+offset_bottom = 217.0
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("7_ukj8e")
 
 [node name="Panel" type="Panel" parent="." unique_id=299944908]
 visible = false
@@ -207,13 +231,16 @@ offset_right = 114.0
 offset_bottom = 135.0
 text = "POT"
 
+[connection signal="showdown_display" from="." to="GameOver/ShowdownLabel" method="_on_ui_showdown_display"]
+[connection signal="showdown_display" from="." to="GameOver/hands_label" method="_on_ui_showdown_display"]
+[connection signal="showdown_hands" from="." to="GameOver/hands_label" method="_on_ui_showdown_hands"]
 [connection signal="pressed" from="test" to="." method="_on_test_pressed"]
 [connection signal="pressed" from="check" to="." method="_on_check_pressed"]
 [connection signal="pressed" from="check" to="check" method="_on_pressed"]
 [connection signal="pressed" from="Raise" to="." method="_on_raise_pressed"]
 [connection signal="pressed" from="Raise" to="Raise" method="_on_pressed"]
-[connection signal="pressed" from="Fold" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Fold" to="." method="_on_fold_pressed"]
+[connection signal="pressed" from="Fold" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Call" to="." method="_on_call_pressed"]
 [connection signal="pressed" from="GameOver/continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="GameOver/continue" to="GameOver/continue" method="_on_pressed"]
