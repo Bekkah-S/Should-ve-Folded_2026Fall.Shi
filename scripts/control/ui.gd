@@ -71,7 +71,7 @@ func players_acted():
 		everyone_acted.emit()
 		await get_tree().create_timer(2.0).timeout
 		bot_action_button.visible = false
-		await get_tree().create_timer(1.3).timeout
+		await get_tree().create_timer(1.0).timeout
 		player_action_button.visible = false
 
 
@@ -170,18 +170,21 @@ func _on_bot_1_bot_action_taken(action: Variant, amount_bot1: Variant) -> void:
 		
 
 func _on_game_action_end_round() -> void:
-	showdown_display.emit(game_action.winner)
-	if game_action.winner == "Bix":
-		winner_sound.play(0.4)
+	if not bot_1.bot_has_folded and not player_status.player_has_folded:
+		showdown_display.emit(game_action.winner)
+		if game_action.winner == "Bix":
+			await get_tree().create_timer(1.0).timeout
+			winner_sound.play(0.4)
 		if game_action.winner == "bot1":
+			await get_tree().create_timer(1.0).timeout
 			loser_sound.play(0.3)
-	hands_display()
+		hands_display()
 	print("end round received")
 	if continue_playing.visible:
 		return
 	bot_action_button.visible = false
 	player_action_button.visible = false
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.7).timeout
 	game_over.visible = true
 	continue_playing.visible = true
 	exit_button.visible = true
