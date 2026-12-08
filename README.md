@@ -3,6 +3,7 @@ Should've Folded
 A 1v1 player vs. bot Texas Hold'em Poker game in Godot 4.7.2, written in GDScript.
 
 Features:
+
 - Same mechanics and rules as a standard 1v1 Texas Hold'em game
 - UI system that allows player to make decision and act accordingly
 - Pixel styled cards and fonts
@@ -11,14 +12,17 @@ Features:
 - Sound effects and background music
 
 Further development:
+
 - Add more bots, eventually implement multiplayer features
 - More animations needed for the showdown
 - Graphics and animations for chips and pot collection
 
 AI Disclosure:
+
 I used Claude for learning the Godot engine and to generates some animation for the game, I also use it to write the codes for bot. The game mechanics, logics, and every other codes are written entirely by myself.
 
 Credit:
+
 All the assets used in the game are free, open resources that does not require license
 Big Thanks to Brackeys for his tutorials on Youtube.
 
