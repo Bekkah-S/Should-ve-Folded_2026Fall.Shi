@@ -9,6 +9,9 @@
 [ext_resource type="Script" uid="uid://da0qc1wme02ly" path="res://scripts/display/slider.gd" id="6_3wlde"]
 [ext_resource type="Script" uid="uid://8305huhxw7rc" path="res://scripts/display/showdown_label.gd" id="6_24e4x"]
 [ext_resource type="Script" uid="uid://p7x7ds57pl3h" path="res://scripts/display/hands_label.gd" id="7_ukj8e"]
+[ext_resource type="Script" uid="uid://brn2epw6vgkky" path="res://scripts/all_in.gd" id="10_w7enk"]
+[ext_resource type="Script" uid="uid://bwiq2b4m6plgy" path="res://scripts/half_pot.gd" id="11_aputy"]
+[ext_resource type="Script" uid="uid://dhwum26yx6egq" path="res://scripts/pot.gd" id="12_7paak"]
 
 [sub_resource type="Theme" id="Theme_r030d"]
 default_font_size = 23
@@ -214,6 +217,7 @@ offset_right = 113.0
 offset_bottom = 89.0
 text = "ALL IN!"
 text_overrun_behavior = 1
+script = ExtResource("10_w7enk")
 
 [node name="HalfPot" type="Button" parent="Panel" unique_id=965447967]
 layout_mode = 0
@@ -222,6 +226,7 @@ offset_top = 147.0
 offset_right = 114.0
 offset_bottom = 182.0
 text = "1/2 POT"
+script = ExtResource("11_aputy")
 
 [node name="Pot" type="Button" parent="Panel" unique_id=685752753]
 layout_mode = 0
@@ -230,6 +235,7 @@ offset_top = 101.0
 offset_right = 114.0
 offset_bottom = 135.0
 text = "POT"
+script = ExtResource("12_7paak")
 
 [connection signal="showdown_display" from="." to="GameOver/ShowdownLabel" method="_on_ui_showdown_display"]
 [connection signal="showdown_display" from="." to="GameOver/hands_label" method="_on_ui_showdown_display"]
@@ -239,8 +245,8 @@ text = "POT"
 [connection signal="pressed" from="check" to="check" method="_on_pressed"]
 [connection signal="pressed" from="Raise" to="." method="_on_raise_pressed"]
 [connection signal="pressed" from="Raise" to="Raise" method="_on_pressed"]
-[connection signal="pressed" from="Fold" to="." method="_on_fold_pressed"]
 [connection signal="pressed" from="Fold" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Fold" to="." method="_on_fold_pressed"]
 [connection signal="pressed" from="Call" to="." method="_on_call_pressed"]
 [connection signal="pressed" from="GameOver/continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="GameOver/continue" to="GameOver/continue" method="_on_pressed"]
@@ -249,3 +255,6 @@ text = "POT"
 [connection signal="mouse_exited" from="Panel" to="Panel" method="_on_mouse_exited"]
 [connection signal="slider_change" from="Panel" to="." method="_on_panel_slider_change"]
 [connection signal="value_changed" from="Panel/VSlider" to="Panel" method="_on_v_slider_value_changed"]
+[connection signal="pressed" from="Panel/AllIn" to="Panel/AllIn" method="_on_pressed"]
+[connection signal="pressed" from="Panel/HalfPot" to="Panel/HalfPot" method="_on_pressed"]
+[connection signal="pressed" from="Panel/Pot" to="Panel/Pot" method="_on_pressed"]
